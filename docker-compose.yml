@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18.1
+    container_name: practica_postgres
+    environment:
+      POSTGRES_USER: dev_alumno
+      POSTGRES_PASSWORD: dev_alumno123
+      POSTGRES_DB: practica_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
